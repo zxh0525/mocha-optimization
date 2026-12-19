@@ -1,0 +1,8 @@
+{
+  "go_hispeed_load": "70",
+  "above_hispeed_delay": "20000",
+  "min_sample_time": "40000",
+  "boost_freq": "1734000",
+  "boost_time": "200",
+  "boost_cpus": "2"
+}

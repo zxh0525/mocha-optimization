@@ -1,0 +1,13 @@
+/dev/block/mmcblk0p26 on / type ext4 (ro,seclabel,relatime)
+# mocha 性能调优（Tegra K1 / Android 11）
+# 必须等 boot_completed 之后写：governor 初始化时会把 interactive 参数重置成默认值。
+# 实测（tools/bursttest.sh，30 次 200ms 单核突发）：
+#   默认：平均 2.04GHz，最低掉到 1.43GHz，90% 跨过 1.73GHz
+#   调优：平均 2.11GHz，最低 2.01GHz，100% 跨过 1.73GHz
+on property:sys.boot_completed=1
+    # Audio PCM underrun workaround: keep CPU floor at 312 MHz (runtime A/B verified).
+    # Do not cap the maximum clock; no polling service or wake lock.
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq 312000
+    # I/O：让完成中断回到提交请求的那个核，readahead 加大
+312000
+2218000

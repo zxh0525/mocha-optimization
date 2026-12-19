@@ -1,0 +1,21 @@
+204000
+2218000
+      package=com.takahashirinta.ncrust
+      state=PlaybackState {state=2, position=9286, buffered position=251245, speed=1.0, updated=87872, actions=822, custom actions=[], active item id=-1, error=null}
+312000
+2218000
+      package=com.takahashirinta.ncrust
+      state=PlaybackState {state=3, position=11242, buffered position=251245, speed=1.0, updated=92925, actions=822, custom actions=[], active item id=-1, error=null}
+204000
+2218000
+      package=com.takahashirinta.ncrust
+      state=PlaybackState {state=2, position=12186, buffered position=251245, speed=1.0, updated=93917, actions=822, custom actions=[], active item id=-1, error=null}
+--------- beginning of kernel
+--------- beginning of crash
+--------- beginning of system
+--------- beginning of main
+12-17 23:51:00.274  1927  1927 I MediaFloor: min_kHz=204000
+12-17 23:51:39.830  1927  1927 I MediaFloor: min_kHz=312000
+12-17 23:51:50.796  1927  1927 I MediaFloor: min_kHz=204000
+12-17 23:51:52.310  1927  1927 I MediaFloor: min_kHz=312000
+12-17 23:51:56.843  1927  1927 I MediaFloor: min_kHz=204000

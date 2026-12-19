@@ -1,0 +1,194 @@
+{
+  "1": {
+    "title": "备份和边界检查",
+    "data": {
+      "identity": "d6988a66-59de-4565-b59c-805c25999d90\n401",
+      "original": {
+        "go_hispeed_load": "70",
+        "above_hispeed_delay": "20000",
+        "min_sample_time": "40000",
+        "boost_freq": "1734000",
+        "boost_time": "200",
+        "boost_cpus": "2"
+      },
+      "battery": "Current Battery Service state:\n  AC powered: false\n  USB powered: true\n  Wireless powered: false\n  Max charging current: 0\n  Max charging voltage: 0\n  Charge counter: 65472\n  status: 2\n  health: 2\n  present: true\n  level: 24\n  scale: 100\n  voltage: 3806\n  temperature: 248\n  technology: Li-ion"
+    }
+  },
+  "2": {
+    "title": "原配置空闲频率",
+    "data": {
+      "time_in_state_delta": {
+        "51000": 0,
+        "102000": 0,
+        "204000": 1444,
+        "312000": 2,
+        "564000": 6,
+        "696000": 0,
+        "828000": 0,
+        "960000": 0,
+        "1044000": 0,
+        "1122000": 0,
+        "1224000": 0,
+        "1326000": 7,
+        "1428000": 31,
+        "1530000": 0,
+        "1632000": 6,
+        "1734000": 0,
+        "1836000": 0,
+        "1938000": 1,
+        "2014500": 2,
+        "2116500": 10,
+        "2218500": 0
+      },
+      "high_freq_fraction": 0.008614976805831677,
+      "battery_temp": "249",
+      "battery_current_now": "-134000"
+    }
+  },
+  "3": {
+    "title": "原配置应用冷启动",
+    "data": {
+      "settings_ms": [
+        306,
+        244,
+        278,
+        281,
+        265
+      ],
+      "median_ms": 278
+    }
+  },
+  "4": {
+    "title": "平衡候选参数和空闲频率",
+    "data": {
+      "candidate": {
+        "go_hispeed_load": "70",
+        "above_hispeed_delay": "20000",
+        "min_sample_time": "20000",
+        "boost_freq": "1530000",
+        "boost_time": "120",
+        "boost_cpus": "2"
+      },
+      "idle": {
+        "time_in_state_delta": {
+          "51000": 0,
+          "102000": 0,
+          "204000": 1394,
+          "312000": 7,
+          "564000": 8,
+          "696000": 10,
+          "828000": 0,
+          "960000": 2,
+          "1044000": 4,
+          "1122000": 0,
+          "1224000": 0,
+          "1326000": 0,
+          "1428000": 60,
+          "1530000": 4,
+          "1632000": 0,
+          "1734000": 0,
+          "1836000": 14,
+          "1938000": 0,
+          "2014500": 0,
+          "2116500": 4,
+          "2218500": 0
+        },
+        "high_freq_fraction": 0.011944260119442602,
+        "battery_temp": "250",
+        "battery_current_now": "-132000"
+      }
+    }
+  },
+  "5": {
+    "title": "平衡候选应用冷启动",
+    "data": {
+      "settings_ms": [
+        259,
+        287,
+        278,
+        277,
+        298
+      ],
+      "median_ms": 278
+    }
+  },
+  "6": {
+    "title": "恢复原配置反向复测",
+    "data": {
+      "settings_ms": [
+        271,
+        295,
+        267,
+        245,
+        267
+      ],
+      "median_ms": 267
+    }
+  },
+  "7": {
+    "title": "选择本轮配置",
+    "data": {
+      "baseline_median_ms": 269.0,
+      "candidate_median_ms": 278,
+      "keep_candidate": true,
+      "note": "仅冷启动短测，不能据此证明触控、功耗或长期稳定性收益。"
+    }
+  },
+  "8": {
+    "title": "媒体和内存状态核对",
+    "data": {
+      "music_playing": false,
+      "memory": "MemTotal:        1974932 kB\nMemFree:           95112 kB\nBuffers:           14796 kB\nCached:           860620 kB\nSwapCached:            0 kB\nActive:           351288 kB\nInactive:         872804 kB\nActive(anon):     213336 kB\nInactive(anon):   218932 kB\nActive(file):     137952 kB\nInactive(file):   653872 kB\nUnevictable:       80372 kB\nMlocked:           80404 kB\nHighTotal:       1368960 kB\nHighFree:          34616 kB\nLowTotal:         605972 kB\nLowFree:           60496 kB\nSwapTotal:        786428 kB\nSwapFree:         786428 kB\nDirty:                24 kB\nWriteback:             0 kB\nAnonPages:        429028 kB\nMapped:           381180 kB\nShmem:              3256 kB\nSlab:              61176 kB\nSReclaimable:      20376 kB\nSUnreclaim:        40800 kB\nKernelStack:        8088 kB\nPageTables:        21644 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     1773892 kB\nCommitted_AS:   19690228 kB\nVmallocTotal:     401408 kB\nVmallocUsed:      186604 kB\nVmallocChunk:     100356 kB\nNvMapMemFree:     123980 kB\nNvMapMemUsed:     321808 kB",
+      "note": "未改变音乐播放状态，未播放时不能验收爆裂声。"
+    }
+  },
+  "9": {
+    "title": "五轮熄屏唤醒",
+    "data": [
+      {
+        "display_off": true,
+        "awake": true,
+        "same_boot_framework": true
+      },
+      {
+        "display_off": true,
+        "awake": true,
+        "same_boot_framework": true
+      },
+      {
+        "display_off": true,
+        "awake": true,
+        "same_boot_framework": true
+      },
+      {
+        "display_off": true,
+        "awake": true,
+        "same_boot_framework": true
+      },
+      {
+        "display_off": true,
+        "awake": true,
+        "same_boot_framework": true
+      }
+    ]
+  },
+  "10": {
+    "title": "配置回读和恢复资料",
+    "data": {
+      "active": {
+        "go_hispeed_load": "70",
+        "above_hispeed_delay": "20000",
+        "min_sample_time": "20000",
+        "boost_freq": "1530000",
+        "boost_time": "120",
+        "boost_cpus": "2"
+      },
+      "identity_unchanged": true,
+      "boot_persistence": "未写启动脚本，重启回到既有 perf-tune 配置"
+    }
+  },
+  "review": {
+    "decision": "restore_original",
+    "reason": "候选冷启动中位数278ms，相对原配置合并269ms约慢3.3%；空闲高频占比没有改善。短测不能证明耗电收益，恢复原值。"
+  }
+}

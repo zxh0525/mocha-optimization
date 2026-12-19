@@ -1,0 +1,27 @@
+[
+  {
+    "label": "F564",
+    "min_freq_readback": "1400000",
+    "xrun_count": 0,
+    "events": [],
+    "battery_temp": "285",
+    "valid": false,
+    "reason": "结束回读均为1400000，试验值被覆写，不能归因于564/204MHz"
+  },
+  {
+    "label": "A204",
+    "min_freq_readback": "1400000",
+    "xrun_count": 6,
+    "events": [
+      "          <idle>-0     [000] dNs4  7112.402000: xrun <-snd_pcm_update_state",
+      "          <idle>-0     [000] dNs4  7120.441000: xrun <-snd_pcm_update_state",
+      "          <idle>-0     [000] dNs4  7123.087000: xrun <-snd_pcm_update_state",
+      "          <idle>-0     [000] dNs4  7123.107000: xrun <-snd_pcm_update_state",
+      "          <idle>-0     [000] dNs4  7133.976000: xrun <-snd_pcm_update_state",
+      "     kworker/0:0-15459 [000] d.s3  7134.018000: xrun <-snd_pcm_update_state"
+    ],
+    "battery_temp": "286",
+    "valid": false,
+    "reason": "结束回读均为1400000，试验值被覆写，不能归因于564/204MHz"
+  }
+]

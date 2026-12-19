@@ -1,0 +1,34 @@
+[
+  {
+    "label": "F564",
+    "analysis_start": 7301.568,
+    "analysis_end": 7337.135,
+    "duration": 35.56700000000001,
+    "xrun_calls_after_5s": 0,
+    "note": "原40秒首样本为临时1.4GHz；仅补充分析第5秒以后已回读目标频率的窗口，不覆盖原invalid标记"
+  },
+  {
+    "label": "A204",
+    "analysis_start": 7347.648,
+    "analysis_end": 7383.179,
+    "duration": 35.53099999999995,
+    "xrun_calls_after_5s": 38,
+    "note": "原40秒首样本为临时1.4GHz；仅补充分析第5秒以后已回读目标频率的窗口，不覆盖原invalid标记"
+  },
+  {
+    "label": "F312",
+    "analysis_start": 7393.749,
+    "analysis_end": 7429.348,
+    "duration": 35.59900000000016,
+    "xrun_calls_after_5s": 0,
+    "note": "原40秒首样本为临时1.4GHz；仅补充分析第5秒以后已回读目标频率的窗口，不覆盖原invalid标记"
+  },
+  {
+    "label": "A204repeat",
+    "analysis_start": 7439.976,
+    "analysis_end": 7475.533,
+    "duration": 35.5570000000007,
+    "xrun_calls_after_5s": 2,
+    "note": "原40秒首样本为临时1.4GHz；仅补充分析第5秒以后已回读目标频率的窗口，不覆盖原invalid标记"
+  }
+]

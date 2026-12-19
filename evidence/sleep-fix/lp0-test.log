@@ -1,0 +1,10 @@
+[02:22:45] === 布防：灭屏 + 脱离 ADB 的挂起重试循环 ===
+[02:22:46] 布防完成。请拔掉 USB 数据线并保持 1 分钟不碰屏幕。
+[02:22:46] === 等待触发（最多 15 分钟）===
+[02:23:22] === 抓取结果 ===
+error: no devices/emulators found
+[02:23:22] === pstore（若 panic 应有记录）===
+error: no devices/emulators found
+[02:23:22] === 汇总 ===
+[02:23:23] LP0 入口次数=error: no devices/emulators found  panic 次数=error: no devices/emulators found
+[02:23:23] ❌ 仍 panic

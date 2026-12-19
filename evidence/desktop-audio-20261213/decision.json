@@ -1,0 +1,24 @@
+{
+  "baseline_labels": [
+    "A1",
+    "A2",
+    "A3"
+  ],
+  "accepted_labels": [
+    "E1",
+    "E2"
+  ],
+  "baseline_jank_percent": 45.352112676056336,
+  "final_jank_percent": 21.875,
+  "installed_apk": "Little-AI-OS-0.14.apk",
+  "decision": "retain_0.14_for_settings_interaction",
+  "rejected": [
+    "0.11 wallpaper RGB565 precomposition",
+    "0.12 wallpaper precomposition without repeatable gain"
+  ],
+  "invalid_labels": [
+    "D1",
+    "D2"
+  ],
+  "limitations": "settings-toggle workload only; audio not acoustically validated; tail latency remains"
+}

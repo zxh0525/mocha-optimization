@@ -1,0 +1,134 @@
+[
+  {
+    "label": "A1-home",
+    "screen_off": false,
+    "before": {
+      "elapsed": "27757.86",
+      "normal": [
+        0,
+        11
+      ],
+      "playing": true,
+      "position": [
+        89625,
+        87617
+      ],
+      "track": [
+        "metadata: size=4, description=Bariigaad nuusen zon, 呼和木其尔, null",
+        "metadata: size=11, description=Bariigaad nuusen zon, 呼和木其尔, null"
+      ],
+      "output_threads": [
+        "Output thread 0xaeb4cf00, name AudioOut_D, tid 389, type 0 (MIXER):",
+        "Output thread 0xae16c840, name AudioOut_15, tid 17011, type 0 (MIXER):"
+      ]
+    },
+    "after": {
+      "elapsed": "27798.09",
+      "normal": [
+        0,
+        11
+      ],
+      "playing": true,
+      "position": [
+        129766,
+        129489
+      ],
+      "track": [
+        "metadata: size=4, description=Bariigaad nuusen zon, 呼和木其尔, null",
+        "metadata: size=11, description=Bariigaad nuusen zon, 呼和木其尔, null"
+      ],
+      "output_threads": [
+        "Output thread 0xaeb4cf00, name AudioOut_D, tid 389, type 0 (MIXER):",
+        "Output thread 0xae16c840, name AudioOut_15, tid 17011, type 0 (MIXER):"
+      ]
+    }
+  },
+  {
+    "label": "B-screenoff",
+    "screen_off": true,
+    "before": {
+      "elapsed": "27805.23",
+      "normal": [
+        0,
+        11
+      ],
+      "playing": true,
+      "position": [
+        91658,
+        91460
+      ],
+      "track": [
+        "metadata: size=4, description=Bariigaad nuusen zon, 呼和木其尔, null",
+        "metadata: size=11, description=Bariigaad nuusen zon, 呼和木其尔, null"
+      ],
+      "output_threads": [
+        "Output thread 0xaeb4cf00, name AudioOut_D, tid 389, type 0 (MIXER):",
+        "Output thread 0xae16c840, name AudioOut_15, tid 17011, type 0 (MIXER):"
+      ]
+    },
+    "after": {
+      "elapsed": "27845.44",
+      "normal": [
+        0,
+        11
+      ],
+      "playing": true,
+      "position": [
+        131741,
+        130390
+      ],
+      "track": [
+        "metadata: size=4, description=Bariigaad nuusen zon, 呼和木其尔, null",
+        "metadata: size=11, description=Bariigaad nuusen zon, 呼和木其尔, null"
+      ],
+      "output_threads": [
+        "Output thread 0xaeb4cf00, name AudioOut_D, tid 389, type 0 (MIXER):",
+        "Output thread 0xae16c840, name AudioOut_15, tid 17011, type 0 (MIXER):"
+      ]
+    }
+  },
+  {
+    "label": "A2-home",
+    "screen_off": false,
+    "before": {
+      "elapsed": "27849.86",
+      "normal": [
+        0,
+        11
+      ],
+      "playing": true,
+      "position": [
+        88704,
+        87640
+      ],
+      "track": [
+        "metadata: size=4, description=Bariigaad nuusen zon, 呼和木其尔, null",
+        "metadata: size=11, description=Bariigaad nuusen zon, 呼和木其尔, null"
+      ],
+      "output_threads": [
+        "Output thread 0xaeb4cf00, name AudioOut_D, tid 389, type 0 (MIXER):",
+        "Output thread 0xae16c840, name AudioOut_15, tid 17011, type 0 (MIXER):"
+      ]
+    },
+    "after": {
+      "elapsed": "27890.09",
+      "normal": [
+        0,
+        11
+      ],
+      "playing": true,
+      "position": [
+        128916,
+        127365
+      ],
+      "track": [
+        "metadata: size=4, description=Bariigaad nuusen zon, 呼和木其尔, null",
+        "metadata: size=11, description=Bariigaad nuusen zon, 呼和木其尔, null"
+      ],
+      "output_threads": [
+        "Output thread 0xaeb4cf00, name AudioOut_D, tid 389, type 0 (MIXER):",
+        "Output thread 0xae16c840, name AudioOut_15, tid 17011, type 0 (MIXER):"
+      ]
+    }
+  }
+]

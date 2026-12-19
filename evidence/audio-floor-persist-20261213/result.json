@@ -1,0 +1,9 @@
+{
+  "cpu_min_khz": 312000,
+  "cpu_max_khz": 2218000,
+  "startup_file": "/system/etc/init/perf-tune.rc",
+  "startup_sha256": "dbb9c83da7adeb3b979c05736eb5b83016c7f6e0dca48827e02134ae9ef56034",
+  "startup_file_verified": true,
+  "reboot_tested": false,
+  "system_mount_read_only": true
+}

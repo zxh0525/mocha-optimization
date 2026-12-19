@@ -1,0 +1,116 @@
+[
+  {
+    "label": "home-idle",
+    "seconds": 60.23,
+    "before": {
+      "fast_timing": [
+        0,
+        5151,
+        12589
+      ],
+      "normal": [
+        0,
+        9
+      ],
+      "active_tracks": [
+        "0    yes  719       0     9    full   768   45534720",
+        "69    yes   9907     273      22 A  0x000 00000001 00000003  44100  3   1  2   -22     0     0     0  0016BD33  11025    9614 A         0        0   unavail"
+      ],
+      "playing": true,
+      "alsa_running": true
+    },
+    "after": {
+      "fast_timing": [
+        0,
+        5564,
+        13633
+      ],
+      "normal": [
+        0,
+        10
+      ],
+      "active_tracks": [
+        "0    yes  705       0    10    full   768   48414720",
+        "69    yes   9907     273      22 A  0x000 00000001 00000003  44100  3   1  2   -22     0     0     0  003F1D23  11025   11025 A         0        0   unavail"
+      ],
+      "playing": true,
+      "alsa_running": true
+    }
+  },
+  {
+    "label": "screen-off",
+    "seconds": 60.34,
+    "before": {
+      "fast_timing": [
+        0,
+        5583,
+        13677
+      ],
+      "normal": [
+        0,
+        11
+      ],
+      "active_tracks": [
+        "0    yes  434       0    11    full  3072   48607488",
+        "69    yes   9907     273      22 A  0x000 00000001 00000003  44100  3   1  2   -22     0     0     0  0041D939  11025    8908 A         0        0   unavail"
+      ],
+      "playing": true,
+      "alsa_running": true
+    },
+    "after": {
+      "fast_timing": [
+        0,
+        6323,
+        15228
+      ],
+      "normal": [
+        0,
+        11
+      ],
+      "active_tracks": [
+        "0    yes  263       0    11    full  2560   51447296",
+        "69    yes   9907     273      22 A  0x000 00000001 00000003  44100  3   1  2   -22     0     0     0  0069A714  11025   11025 A         0        0   unavail"
+      ],
+      "playing": true,
+      "alsa_running": true
+    }
+  },
+  {
+    "label": "home-return",
+    "seconds": 60.19,
+    "before": {
+      "fast_timing": [
+        0,
+        6338,
+        15266
+      ],
+      "normal": [
+        0,
+        11
+      ],
+      "active_tracks": [
+        "0    yes   38       0    11    full   768   51651840",
+        "69    yes   9907     273      22 A  0x000 00000001 00000003  44100  3   1  2   -22     0     0     0  006C7EBB  11025   10319 A         0        0   unavail"
+      ],
+      "playing": true,
+      "alsa_running": true
+    },
+    "after": {
+      "fast_timing": [
+        0,
+        6604,
+        15917
+      ],
+      "normal": [
+        0,
+        11
+      ],
+      "active_tracks": [
+        "0    yes   37       0    11    full  1280   54535168",
+        "69    yes   9907     273      22 A  0x000 00000001 00000003  44100  3   1  2   -22     0     0     0  0094EC73  11025    8202 A         0        0   unavail"
+      ],
+      "playing": true,
+      "alsa_running": true
+    }
+  }
+]

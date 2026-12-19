@@ -1,0 +1,19 @@
+1
+55d7c149-492a-4ea5-9851-7f50e83bbe19
+ 23:51:42 up 1 min,  0 users,  load average: 2.86, 1.16, 0.43
+-rw-rw-r-- 1 1000 10071 4096 2026-12-17 23:51 /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq
+312000
+2218000
+    State: RUNNING_UNLOCKED
+--------- beginning of kernel
+--------- beginning of crash
+--------- beginning of system
+--------- beginning of main
+12-17 23:51:00.274  1927  1927 I MediaFloor: min_kHz=204000
+12-17 23:51:39.830  1927  1927 I MediaFloor: min_kHz=312000
+    package=com.android.server.telecom
+      package=com.takahashirinta.ncrust
+      state=PlaybackState {state=3, position=1916, buffered position=251245, speed=1.0, updated=80544, actions=822, custom actions=[], active item id=-1, error=null}
+      package=com.takahashirinta.ncrust
+      state=PlaybackState {state=3, position=0, buffered position=11023, speed=1.0, updated=78460, actions=7339999, custom actions=[], active item id=0, error=null}
+764dfc8a1abb42537ce0c42746aabf223a27b83503288d91b66e00d3467f3c72  /system/etc/init/perf-tune.rc

@@ -1,0 +1,6 @@
+package:io.littleai.launcher uid:10071
+new.rc: 1 file pushed, 0 skipped. 9.3 MB/s (1495 bytes in 0.000s)
+remount succeeded
+-rw-r--r-- 1 root root u:object_r:system_file:s0  1495 2026-12-17 23:42 /system/etc/init/perf-tune.rc
+764dfc8a1abb42537ce0c42746aabf223a27b83503288d91b66e00d3467f3c72  /system/etc/init/perf-tune.rc
+/dev/block/mmcblk0p26 on / type ext4 (ro,seclabel,relatime)

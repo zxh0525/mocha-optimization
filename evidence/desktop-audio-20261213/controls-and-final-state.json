@@ -1,0 +1,66 @@
+{
+  "before": [
+    {
+      "state": 3,
+      "position": 300628
+    },
+    {
+      "state": 3,
+      "position": 299294
+    }
+  ],
+  "paused": [
+    {
+      "state": 2,
+      "position": 301872
+    },
+    {
+      "state": 2,
+      "position": 301872
+    }
+  ],
+  "resumed": [
+    {
+      "state": 6,
+      "position": 0
+    },
+    {
+      "state": 2,
+      "position": 304044
+    }
+  ],
+  "seeked": [
+    {
+      "state": 3,
+      "position": 147796
+    },
+    {
+      "state": 3,
+      "position": 145751
+    }
+  ],
+  "final_paused": [
+    {
+      "state": 2,
+      "position": 152187
+    },
+    {
+      "state": 2,
+      "position": 152187
+    }
+  ],
+  "system_readback": "0\n0\n1\n0\n204000\n1734000\n200\n40000\n    versionName=0.14\n  level: 23\n  temperature: 293\n",
+  "pass_pause": true,
+  "pass_resume": false,
+  "pass_seek": true,
+  "resume_retest": [
+    3,
+    3
+  ],
+  "pause_final_retest": [
+    2,
+    2
+  ],
+  "pass_resume_retest": true,
+  "pass_final_pause": true
+}

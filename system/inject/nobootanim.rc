@@ -1,0 +1,4 @@
+# 关机动画/开机动画会白占 ~58MB NvMap，在 2048x1536 下是压垮 GPU 内存的最后一根稻草。
+# 见 /data/local/tmp/nvmap-分析.md
+on early-init
+    setprop debug.sf.nobootanimation 1

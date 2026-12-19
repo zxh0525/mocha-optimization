@@ -1,0 +1,44 @@
+[
+  {
+    "label": "C-no-capture",
+    "screen_off": false,
+    "before": {
+      "elapsed": "27936.61",
+      "normal": [
+        0,
+        11
+      ],
+      "playing": true,
+      "position": [
+        88690,
+        87617
+      ],
+      "track": [
+        "metadata: size=4, description=Bariigaad nuusen zon, 呼和木其尔, null",
+        "metadata: size=11, description=Bariigaad nuusen zon, 呼和木其尔, null"
+      ],
+      "output_threads": [
+        "Output thread 0xaeb4cf00, name AudioOut_D, tid 389, type 0 (MIXER):"
+      ]
+    },
+    "after": {
+      "elapsed": "27976.86",
+      "normal": [
+        0,
+        11
+      ],
+      "playing": true,
+      "position": [
+        128708,
+        127296
+      ],
+      "track": [
+        "metadata: size=4, description=Bariigaad nuusen zon, 呼和木其尔, null",
+        "metadata: size=11, description=Bariigaad nuusen zon, 呼和木其尔, null"
+      ],
+      "output_threads": [
+        "Output thread 0xaeb4cf00, name AudioOut_D, tid 389, type 0 (MIXER):"
+      ]
+    }
+  }
+]

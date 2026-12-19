@@ -1,0 +1,63 @@
+[
+  {
+    "label": "HEARD_A204",
+    "requested": 204000,
+    "samples": [
+      "204000",
+      "204000",
+      "204000",
+      "204000"
+    ],
+    "xrun_calls": 16,
+    "events": [
+      "          <idle>-0     [000] dNs4  7782.517000: xrun <-snd_pcm_update_state",
+      "          <idle>-0     [000] dNs4  7784.137000: xrun <-snd_pcm_update_state",
+      "          <idle>-0     [000] dNs4  7784.259000: xrun <-snd_pcm_update_state",
+      "          <idle>-0     [000] dNs4  7784.467000: xrun <-snd_pcm_update_state",
+      "          <idle>-0     [000] dNs4  7786.529000: xrun <-snd_pcm_update_state",
+      "          <idle>-0     [000] dNs4  7786.548000: xrun <-snd_pcm_update_state",
+      "          <idle>-0     [000] dNs4  7787.182000: xrun <-snd_pcm_update_state",
+      "       FastMixer-388   [000] d.s3  7787.452000: xrun <-snd_pcm_update_state",
+      "       FastMixer-388   [000] d.s3  7788.654000: xrun <-snd_pcm_update_state",
+      "       FastMixer-388   [000] d.s3  7788.795000: xrun <-snd_pcm_update_state",
+      "       FastMixer-388   [000] d.s3  7792.563000: xrun <-snd_pcm_update_state",
+      "       FastMixer-388   [000] d.s3  7793.650000: xrun <-snd_pcm_update_state",
+      "       FastMixer-388   [000] d.s3  7794.098000: xrun <-snd_pcm_update_state",
+      "       FastMixer-388   [000] d.s5  7794.116000: xrun <-snd_pcm_update_state",
+      "          writer-1840  [001] d..3  7794.155000: xrun <-snd_pcm_update_state",
+      "          <idle>-0     [000] dNs4  7794.675000: xrun <-snd_pcm_update_state"
+    ]
+  },
+  {
+    "label": "HEARD_B312",
+    "requested": 312000,
+    "samples": [
+      "312000",
+      "312000",
+      "312000",
+      "312000",
+      "312000",
+      "312000",
+      "312000",
+      "312000",
+      "312000",
+      "312000",
+      "312000",
+      "312000",
+      "312000",
+      "312000",
+      "312000",
+      "312000",
+      "312000",
+      "312000",
+      "312000",
+      "312000",
+      "312000",
+      "312000",
+      "312000",
+      "312000"
+    ],
+    "xrun_calls": 0,
+    "events": []
+  }
+]

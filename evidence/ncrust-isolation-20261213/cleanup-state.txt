@@ -1,0 +1,7 @@
+312000
+nop
+0
+0
+0
+  level: 23
+  temperature: 288

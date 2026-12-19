@@ -1,0 +1,12 @@
+# ui-tune: 开机补一次界面参数（动画缩放、屏保、常亮）
+# 这些是 /data 里的 Settings 值，重刷 system 会丢，所以不写进镜像只放脚本。
+
+service ui-tune /system/bin/sh /system/bin/ui-tune.sh
+    class late_start
+    user root
+    group root
+    oneshot
+    disabled
+
+on property:sys.boot_completed=1
+    start ui-tune

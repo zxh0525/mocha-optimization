@@ -1,0 +1,40 @@
+diff --git a/arch/arm/mach-tegra/reset.c b/arch/arm/mach-tegra/reset.c
+index 2e7dc699..8071373c 100644
+--- a/arch/arm/mach-tegra/reset.c
++++ b/arch/arm/mach-tegra/reset.c
+@@ -84,12 +84,25 @@ static void tegra_cpu_reset_handler_enable(void)
+ }
+ 
+ #ifdef CONFIG_PM_SLEEP
++/*
++ * Save/restore scratch buffer for the CPU reset handler data.
++ *
++ * __tegra_cpu_reset_handler_data itself is defined in the .text.head
++ * section (see arch/arm/mach-tegra/headsmp.S), and the whole kernel text
++ * is write protected once the boot has completed (mark_rodata_ro() ->
++ * set_kernel_text_ro() in arch/arm/mm/rodata.c).  Using it as the
++ * save/restore scratch area therefore takes a write protection fault and
++ * panics the kernel on every LP0 suspend.  Keep the scratch copy in .data
++ * instead, which is writable at runtime.
++ */
++static unsigned long tegra_cpu_reset_handler_saved[TEGRA_RESET_DATA_SIZE];
++
+ void tegra_cpu_reset_handler_save(void)
+ {
+ 	unsigned int i;
+ 	BUG_ON(!is_enabled);
+ 	for (i = 0; i < TEGRA_RESET_DATA_SIZE; i++)
+-		__tegra_cpu_reset_handler_data[i] =
++		tegra_cpu_reset_handler_saved[i] =
+ 			tegra_cpu_reset_handler_ptr[i];
+ 	is_enabled = false;
+ }
+@@ -101,7 +114,7 @@ void tegra_cpu_reset_handler_restore(void)
+ 	tegra_cpu_reset_handler_enable();
+ 	for (i = 0; i < TEGRA_RESET_DATA_SIZE; i++)
+ 		tegra_cpu_reset_handler_ptr[i] =
+-			__tegra_cpu_reset_handler_data[i];
++			tegra_cpu_reset_handler_saved[i];
+ 	is_enabled = true;
+ }
+ #endif

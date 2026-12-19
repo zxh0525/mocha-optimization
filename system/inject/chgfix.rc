@@ -1,0 +1,3 @@
+# 在 zygote 启动前修正 global settings,规避 Notifier Uri.parse(null) NPE 死循环
+on post-fs-data
+    exec -- /system/bin/chgfix.sh

@@ -1,0 +1,156 @@
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_available_frequencies
+51000 102000 204000 312000 564000 696000 828000 960000 1044000 1122000 1224000 1326000 1428000 1530000 1632000 1734000 1836000 1938000 2014500 2116500 2218500 
+/sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state
+51000 0
+102000 0
+204000 272906
+312000 1124
+564000 1925
+696000 1768
+828000 610
+960000 400
+1044000 209
+1122000 412
+1224000 480
+1326000 194
+1428000 20786
+1530000 482
+1632000 459
+1734000 8898
+1836000 1419
+1938000 1176
+2014500 204
+2116500 9094
+2218500 0
+/sys/devices/system/cpu/cpufreq/interactive/above_hispeed_delay
+20000
+/sys/devices/system/cpu/cpufreq/interactive/boost
+0
+/sys/devices/system/cpu/cpufreq/interactive/boost_factor
+0
+/sys/devices/system/cpu/cpufreq/interactive/boostpulse
+/sys/devices/system/cpu/cpufreq/interactive/boostpulse_duration
+30000
+/sys/devices/system/cpu/cpufreq/interactive/go_hispeed_load
+70
+/sys/devices/system/cpu/cpufreq/interactive/hispeed_freq
+1428000
+/sys/devices/system/cpu/cpufreq/interactive/io_busy_threshold
+100
+/sys/devices/system/cpu/cpufreq/interactive/io_is_busy
+1
+/sys/devices/system/cpu/cpufreq/interactive/min_sample_time
+40000
+/sys/devices/system/cpu/cpufreq/interactive/target_loads
+80
+/sys/devices/system/cpu/cpufreq/interactive/timer_rate
+20000
+/sys/devices/system/cpu/cpufreq/interactive/timer_slack
+20000
+/sys/module/input_cfboost/parameters/boost_cpus
+2
+/sys/module/input_cfboost/parameters/boost_emc
+396000
+/sys/module/input_cfboost/parameters/boost_freq
+1734000
+/sys/module/input_cfboost/parameters/boost_time
+200
+/sys/module/input_cfboost/parameters/gpu_wakeup
+Y
+/sys/class/devfreq/gk20a.0/min_freq
+72000000
+/sys/class/devfreq/gk20a.0/max_freq
+852000000
+/proc/sys/vm/swappiness
+80
+/proc/sys/vm/dirty_ratio
+20
+/proc/sys/vm/dirty_background_ratio
+5
+MemTotal:        1974932 kB
+MemFree:          128608 kB
+Buffers:           14368 kB
+Cached:           860204 kB
+SwapCached:            0 kB
+Active:           335200 kB
+Inactive:         864928 kB
+Active(anon):     216644 kB
+Inactive(anon):   192212 kB
+Active(file):     118556 kB
+Inactive(file):   672716 kB
+Unevictable:       80372 kB
+Mlocked:           80404 kB
+HighTotal:       1368960 kB
+HighFree:          49460 kB
+LowTotal:         605972 kB
+LowFree:           79148 kB
+SwapTotal:        786428 kB
+SwapFree:         786428 kB
+Dirty:                 4 kB
+Writeback:             0 kB
+AnonPages:        406220 kB
+Mapped:           373484 kB
+Shmem:              2964 kB
+Slab:              60052 kB
+SReclaimable:      20288 kB
+SUnreclaim:        39764 kB
+KernelStack:        7880 kB
+PageTables:        20944 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     1773892 kB
+Committed_AS:   19039768 kB
+VmallocTotal:     401408 kB
+VmallocUsed:      184392 kB
+VmallocChunk:     100356 kB
+NvMapMemFree:     109248 kB
+NvMapMemUsed:     329840 kB
+Filename				Type		Size	Used	Priority
+/dev/block/zram0                        partition	786428	0	-1
+    4096       64     4096        0     4096        0        0
+/sys/class/thermal/thermal_zone0/temp
+37000
+/sys/class/thermal/thermal_zone1/temp
+30000
+/sys/class/thermal/thermal_zone2/temp
+32000
+/sys/class/thermal/thermal_zone3/temp
+36000
+/sys/class/thermal/thermal_zone4/temp
+27000
+/sys/class/thermal/thermal_zone5/temp
+32000
+/sys/class/thermal/thermal_zone6/temp
+24900
+/sys/class/thermal/thermal_zone7/temp
+16903
+# mocha 性能调优（Tegra K1 / Android 11）
+# 必须等 boot_completed 之后写：governor 初始化时会把 interactive 参数重置成默认值。
+# 实测（tools/bursttest.sh，30 次 200ms 单核突发）：
+#   默认：平均 2.04GHz，最低掉到 1.43GHz，90% 跨过 1.73GHz
+#   调优：平均 2.11GHz，最低 2.01GHz，100% 跨过 1.73GHz
+on property:sys.boot_completed=1
+    # I/O：让完成中断回到提交请求的那个核，readahead 加大
+    write /sys/block/mmcblk0/queue/rq_affinity 2
+    write /sys/block/mmcblk0/queue/read_ahead_kb 256
+    # CPU：更早升频（90->70）、升上去立刻跳（40ms->20ms）、升上去多停一会儿（20ms->40ms）
+    write /sys/devices/system/cpu/cpufreq/interactive/go_hispeed_load 70
+    write /sys/devices/system/cpu/cpufreq/interactive/above_hispeed_delay 20000
+    write /sys/devices/system/cpu/cpufreq/interactive/min_sample_time 40000
+    # 触摸/按键输入加速：每次点击滑动都触发，直接决定跟手度
+    # 原值 boost_freq=1326000 boost_time=75 boost_cpus=1  ->  1.326GHz/75ms/1 核
+    write /sys/module/input_cfboost/parameters/boost_freq 1734000
+    write /sys/module/input_cfboost/parameters/boost_time 200
+    write /sys/module/input_cfboost/parameters/boost_cpus 2
+# memguard.sh 可调参数。改完重启脚本生效。
+# 触发依据是 AnonPages（匿名页），不是 swap 已用量。
+# 标定依据：空载 224 MB、开机峰值 445 MB、压力态推算 870 MB，取 600 MB。
+
+ANON_HIGH_KB=614400
+MEMFREE_HARD_KB=131072
+INTERVAL=15
+INTERVAL_SLEEP=60
+COOLDOWN=120
+ONLY_AWAKE=1
+HEARTBEAT_EVERY=20

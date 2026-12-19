@@ -1,0 +1,13 @@
+# 本机原始数据与构建产物，不入库
+logs/
+backups/
+rom/work/
+rom/stage/
+rom/rd/
+venv/
+__pycache__/
+*.pyc
+*.img
+*.zip
+*.wav
+.DS_Store

@@ -1,0 +1,16 @@
+{
+  "status": "retain_runtime_312_after_listening_confirmation",
+  "cpu_min_original_khz": 204000,
+  "cpu_min_trial_khz": 312000,
+  "persisted": false,
+  "audible_fix_confirmed": false,
+  "kernel_xrun_live_baseline_20s": 16,
+  "kernel_xrun_live_trial_120s": 0,
+  "user_feedback_pending": false,
+  "probe_uninstalled": true,
+  "media_projection_active": false,
+  "tracer": "nop",
+  "tracing_on": 0,
+  "audible_improvement_confirmed": true,
+  "user_feedback": "杂音明显减少或没有了"
+}

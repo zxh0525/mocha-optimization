@@ -1,0 +1,11 @@
+
+55d7c149-492a-4ea5-9851-7f50e83bbe19
+ 23:50:33 up 0 min,  0 users,  load average: 3.32, 0.70, 0.23
+-rw-rw-r-- 1 1000 1000 4096 2026-12-17 23:50 /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq
+51000
+2129250
+--------- beginning of kernel
+--------- beginning of main
+--------- beginning of system
+--------- beginning of crash
+764dfc8a1abb42537ce0c42746aabf223a27b83503288d91b66e00d3467f3c72  /system/etc/init/perf-tune.rc

@@ -1,0 +1,10 @@
+[32m[    5.665000] [0mWrite protecting the kernel text section c0008000 - c0d51000
+[32m[  311.776000] [33mtegra_wdt_reset_enable[0m: WDT Recovery Enabled
+[32m[  311.873000] [33mPM[0m: suspend of devices complete after 76.439 msecs
+[32m[  311.876000] [33mPM[0m: late suspend of devices complete after 2.712 msecs
+[32m[  311.879000] [33mPM[0m: noirq suspend of devices complete after 3.472 msecs
+[32m[  311.898000] [33mtegra_wdt_reset_disable[0m: WDT Recovery Disabled
+[32m[  311.898000] [0mEntering suspend state LP0
+[32m[  311.898000] [33mtegra_wdt_reset_enable[0m: WDT Recovery Enabled
+[32m[  311.898000] [33mtegra_wdt_recovery_resume[0m: PALMAS WDT Recovery Closed
+[32m[  312.036000] [33mtegra_wdt_reset_disable[0m: WDT Recovery Disabled

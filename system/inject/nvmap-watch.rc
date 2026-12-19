@@ -1,0 +1,12 @@
+# nvmap-watch: sample nvmap usage after boot to catch the composer crash window
+# See /data/local/tmp/nvmap-watch.sh  Log: /data/local/tmp/nvmap-watch.log
+
+service nvmap-watch /system/bin/sh /data/local/tmp/nvmap-watch.sh 900 5 90
+    class late_start
+    user root
+    group root
+    oneshot
+    disabled
+
+on property:sys.boot_completed=1
+    start nvmap-watch

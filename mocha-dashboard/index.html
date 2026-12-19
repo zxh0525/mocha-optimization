@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=5">
+<title>Little AI OS</title>
+</head>
+<body>
+<main>
+<header class="topbar">
+  <button type="button" class="home-button" data-view="home"><span class="brand-mark" aria-hidden="true"></span>Little AI OS</button>
+  <div class="status"><time id="clock"></time><span id="date"></span><span id="network"></span><span id="battery">电量不可读</span><span>Agent 未连接</span></div>
+</header>
+<div class="workspace" id="workspace">
+<section data-panel="life" aria-labelledby="task-title">
+<div class="section-head"><h2 id="task-title">日程与待办</h2><p id="task-summary" aria-live="polite"></p></div>
+<form id="task-form">
+<label class="sr" for="task-input">待办内容</label>
+<input id="task-input" placeholder="添加一项待办" maxlength="120" required>
+<button type="submit">添加</button>
+</form>
+<ul id="tasks"></ul>
+<p class="muted calendar-state">日历未接入</p>
+</section>
+<section class="command-card" data-panel="ai" aria-labelledby="assistant-title">
+<div class="section-head"><h2 id="assistant-title">AI 指令中心</h2><p class="mode">本地指令</p></div>
+<div id="reply" role="status">输入「添加待办 喝水」，或使用快捷指令。</div>
+<form id="assistant-form">
+<label class="sr" for="command">给桌面助手的指令</label>
+<input id="command" placeholder="添加待办 喝水" maxlength="150" required>
+<button type="submit">发送</button>
+</form>
+<div class="actions">
+<button type="button" data-command="查看待办">查看待办</button>
+<button type="button" data-command="现在几点">现在几点</button>
+</div>
+</section>
+<section data-panel="dev" aria-labelledby="dev-title">
+  <h2 id="dev-title">开发与服务器</h2>
+  <dl><dt>项目</dt><dd>Little AI OS</dd><dt>Ubuntu / 阿里云</dt><dd>监控未接入</dd><dt>Claude Code / OpenClaw</dt><dd>Agent 未连接</dd></dl>
+</section>
+<section data-panel="media" aria-labelledby="media-title">
+  <h2 id="media-title">常用应用</h2>
+  <dl><dt>音乐</dt><dd>NCRust</dd><dt>视频</dt><dd>PiliPlus</dd><dt>阅读</dt><dd>Legado</dd></dl>
+  <p class="muted">请从 Android 桌面打开应用。</p>
+</section>
+<section data-panel="little-home" hidden>
+  <h2>Little Home</h2><a class="module-link" href="https://little-home.tail7e66d7.ts.net/" target="_blank" rel="noopener noreferrer">打开 Little Home</a>
+</section>
+<section data-panel="settings" hidden>
+  <h2>设置</h2><label class="setting"><input id="night" type="checkbox">夜间主题</label>
+</section>
+</div>
+<p id="storage-warning" role="alert" hidden>浏览器存储不可用。当前改动仅保留到页面关闭或刷新。</p>
+<nav class="dock" aria-label="模块导航">
+<button type="button" data-view="ai">AI</button>
+<button type="button" data-view="life">Life OS</button>
+<button type="button" data-view="dev">开发</button>
+<button type="button" data-view="little-home">Little Home</button>
+<button type="button" data-view="media">媒体</button>
+<button type="button" data-view="settings">设置</button>
+</nav>
+</main>
+<script src="app.js?v=3"></script>
+</body>
+</html>

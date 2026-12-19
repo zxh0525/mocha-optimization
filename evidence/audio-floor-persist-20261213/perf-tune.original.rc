@@ -1,0 +1,18 @@
+# mocha 性能调优（Tegra K1 / Android 11）
+# 必须等 boot_completed 之后写：governor 初始化时会把 interactive 参数重置成默认值。
+# 实测（tools/bursttest.sh，30 次 200ms 单核突发）：
+#   默认：平均 2.04GHz，最低掉到 1.43GHz，90% 跨过 1.73GHz
+#   调优：平均 2.11GHz，最低 2.01GHz，100% 跨过 1.73GHz
+on property:sys.boot_completed=1
+    # I/O：让完成中断回到提交请求的那个核，readahead 加大
+    write /sys/block/mmcblk0/queue/rq_affinity 2
+    write /sys/block/mmcblk0/queue/read_ahead_kb 256
+    # CPU：更早升频（90->70）、升上去立刻跳（40ms->20ms）、升上去多停一会儿（20ms->40ms）
+    write /sys/devices/system/cpu/cpufreq/interactive/go_hispeed_load 70
+    write /sys/devices/system/cpu/cpufreq/interactive/above_hispeed_delay 20000
+    write /sys/devices/system/cpu/cpufreq/interactive/min_sample_time 40000
+    # 触摸/按键输入加速：每次点击滑动都触发，直接决定跟手度
+    # 原值 boost_freq=1326000 boost_time=75 boost_cpus=1  ->  1.326GHz/75ms/1 核
+    write /sys/module/input_cfboost/parameters/boost_freq 1734000
+    write /sys/module/input_cfboost/parameters/boost_time 200
+    write /sys/module/input_cfboost/parameters/boost_cpus 2
