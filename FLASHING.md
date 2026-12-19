@@ -25,6 +25,7 @@ Release：[mocha-clean-v1](https://github.com/zxh0525/mocha-optimization/release
 
 1. 设备为 **16GB 版 mocha**，Bootloader 已解锁（`fastboot oem device-info` 查看；解锁会清空数据）。
 2. **APP（system）分区必须已扩到 3 GiB**：本包 `system.img` 为 2.79 GiB，原厂约 1.25 GiB 的 system 分区放不下。重分区方法、脚本与风险见 [docs/04](docs/04-android11-upgrade.md) 与 `system/upgrade/repartition-16gb-reviewed.sh`（会清空 p26–p29 数据）。没做过 16GB 重分区的机器请先重分区。
+   - 注意：仓库里的 `repartition-16gb-reviewed.sh` 把 TWRP 版本校验写死为 `3.4.x` 前缀，而本机后来备份的 recovery 为 TWRP 3.6.0；使用该脚本前请先按你的 TWRP 版本核对/调整 `EXPECT_TWRP_PREFIX`，或改用其他已验证的重分区流程。
 3. 电脑装好 adb / fastboot；准备 TWRP 镜像（用于卡刷/重分区）。
 
 ## 三、方式 A：TWRP 卡刷（推荐）
@@ -132,7 +133,7 @@ fastboot reboot
   ```
 
 - 本次构建的版本串：`Linux version 3.10.108_Dargons10_V5.10 (mocha@mocha-build) (gcc version 4.9.3 (Ubuntu/Linaro 4.9.3-13ubuntu2) ) #2 SMP PREEMPT Sat Dec 19 18:13:32 CST 2026`。
-- 需要原始未打补丁的 `boot-LNX-orig.img` 才能复现重打包（来自设备 LNX 分区备份，请自备；其 SHA-256 为 `783945a6ce1d7f0a63af63afe5660f68869e77ded09249be9c5785dea8b43a52`）。
+- 重打包需要一份 mocha 的 20 MiB 原始 boot 作为模板（保留 header / ramdisk / cmdline）。本机使用的是设备 LNX 分区备份 `boot-LNX-orig.img`（未打补丁，SHA-256 `783945a6ce1d7f0a63af63afe5660f68869e77ded09249be9c5785dea8b43a52`，不随包分发）；也可以直接拿发布包里的 `boot-LP0-fix.img` 作为 `--orig` 模板（它保留了原 ramdisk 与 cmdline，只替换 kernel/dtb 即可）。
 
 ## 七、回滚
 
