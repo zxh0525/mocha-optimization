@@ -26,10 +26,11 @@ Release **[mocha-clean-v1](https://github.com/zxh0525/mocha-optimization/release
 | 资产 | 用途 |
 |---|---|
 | `e-2.3-r-20261004-UNOFFICIAL-mocha-CLEAN-final.zip` | TWRP 卡刷：最终 `system.img`（精简 + 修复注入）+ LP0 修复 `boot` |
-| `mocha-system-final.img.xz` | 解压后用 fastboot 刷 `APP`（system） |
 | `boot-LP0-fix.img` | fastboot 刷 `LNX`（boot），含 LP0 修复内核 |
 | `zImage` / `tegra124-mocha.dtb` / `System.map` / `kernel-config.txt` | 内核产物（源码 + 补丁 + 命令见 FLASHING.md） |
 | `SHA256SUMS.txt` | 全部资产校验和 |
+
+不想用 TWRP 的 fastboot 用户可在仓库内用 `tools/unpack_system_from_zip.py` 从 zip 还原 `system.img` 并自动校验（详见 FLASHING.md）。
 
 适用：**mocha 16GB、已解锁 Bootloader、已完成 16GB 重分区（APP 3 GiB）**。原厂 1.25 GiB system 分区放不下本包的 2.79 GiB 镜像。刷机前必读 **[FLASHING.md](FLASHING.md)**：前置条件、TWRP/fastboot 两种刷法、校验、包内容与未包含项、回滚。
 

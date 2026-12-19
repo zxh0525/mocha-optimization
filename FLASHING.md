@@ -9,7 +9,6 @@ Release：[mocha-clean-v1](https://github.com/zxh0525/mocha-optimization/release
 | 资产 | 大小 | SHA-256 | 用途 |
 |---|---|---|---|
 | `e-2.3-r-20261004-UNOFFICIAL-mocha-CLEAN-final.zip` | 863,941,729 B | `5c0adbed4f631629f07bb28c14b4e59e165f1e0760394e4aa7856981d81456ab` | TWRP 卡刷：最终 system + LP0 修复 boot |
-| `mocha-system-final.img.xz` | 778,965,128 B | `a89625d2843a2c1fd5792afa4e3291e5f78d92345d6e453d889aa5001e3b5d06` | `xz -d` 得 `system.img`，fastboot 刷 APP |
 | `boot-LP0-fix.img` | 20,971,520 B | `bd5316340def8c84cc820cca31dc1f0f400d3c025358519c773a26cec828a734` | fastboot 刷 LNX，含 LP0 修复内核 |
 | `zImage` | 5,580,480 B | `54b375bd42c3a26c628e7342d860a68bf699debfe397080f6bd7f3c072de2faf` | 内核 |
 | `tegra124-mocha.dtb` | 95,901 B | `707c60e2468fcf4eb9cb2dedfd912eb2aba1b04599b31e55016e2f7034c577e4` | 设备树 |
@@ -17,7 +16,7 @@ Release：[mocha-clean-v1](https://github.com/zxh0525/mocha-optimization/release
 | `kernel-config.txt` | 120,152 B | `8c692c054726bd9fdcf339e4a4e716c6626fae828f07e7ac0b88670602733f8a` | 本次构建 `.config` |
 | `SHA256SUMS.txt` | — | — | 全量校验清单 |
 
-- 解压 `mocha-system-final.img.xz` 后应得到 `system.img`：3,001,024,512 字节，SHA-256 `3311ecba137a927f1c3c6b1fcd790f9f1bfd6cae94eee504b5a3e4a77efe8d2d`。
+- fastboot 用户可从同一 zip 里还原 `system.img`（3,001,024,512 字节，SHA-256 `3311ecba137a927f1c3c6b1fcd790f9f1bfd6cae94eee504b5a3e4a77efe8d2d`）：`pip install brotli && python3 tools/unpack_system_from_zip.py e-2.3-r-20261004-UNOFFICIAL-mocha-CLEAN-final.zip ./out`（脚本会自动校验哈希）。
 - 下载后先校验：`sha256sum -c SHA256SUMS.txt`。
 - 本仓库**不分发 TWRP 镜像**（TWRP 官方只允许链接其页面、不允许镜像/直链文件）。mocha 仍是 TWRP 官方支持机型，请从官方页面下载：<https://twrp.me/xiaomi/xiaomimipad.html>。作为参考，本机 11 月 22 日备份的 recovery 启动信息为 `3.6.0-129-g3cae39166d1fc58873c5df3c0c96b45d49cb5778`（SHA-256 `2de002fa4f06a174f6d8172d8c05c95b67b18edf8db2c748517f4288be40406c`，仅记录，未上传）。
 
@@ -74,11 +73,13 @@ Release：[mocha-clean-v1](https://github.com/zxh0525/mocha-optimization/release
 
 ```bash
 sha256sum -c SHA256SUMS.txt
-xz -d mocha-system-final.img.xz        # 得到 system.img（3,001,024,512 B）
+pip install brotli
+python3 tools/unpack_system_from_zip.py e-2.3-r-20261004-UNOFFICIAL-mocha-CLEAN-final.zip ./out
+# 输出 out/system.img（3,001,024,512 B，自动校验 3311ecba…）与 out/boot.img（= boot-LP0-fix.img）
 adb reboot bootloader
 fastboot devices
-fastboot flash LNX boot-LP0-fix.img
-fastboot flash APP system.img
+fastboot flash LNX boot-LP0-fix.img    # 或 out/boot.img
+fastboot flash APP out/system.img
 fastboot reboot
 ```
 
