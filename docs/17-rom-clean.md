@@ -1,5 +1,7 @@
 # mocha 定制刷机包 · 改动说明
 
+> **2026-12-19 发布说明**：仓库 Release `mocha-clean-v1` 提供的 `e-2.3-r-20261004-UNOFFICIAL-mocha-CLEAN-final.zip` 是用**最终 `work/system.img`** 与重新编译的 LP0 修复 boot 重新打包的版本（离线校验通过，未重新真机刷写）。本文档里 11-28 10:51 的旧 `CLEAN.zip` 是中间产物，缺少后来注入的 7 个文件，不再提供下载。刷机步骤以 [FLASHING.md](../FLASHING.md) 为准。
+
 生成时间：2026-11-28
 基础包：`~/下载/e-2.3-r-20261004-UNOFFICIAL-mocha.zip`
 （`post-build=…eng.ronnz.20261004.192055`，与设备当前系统同版本）

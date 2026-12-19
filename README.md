@@ -19,10 +19,27 @@
 | 原生 Launcher | Little AI OS 0.15：单文件 Kotlin 原生桌面，4:3 横屏，时钟/待办/本地 AI 指令/音乐控件/壁纸/深色浅色跟随；设置切换卡顿帧 45.35% → 21.875% | [little-ai-os/](little-ai-os/README.md) |
 | 局域网中控 | 纯静态 HTML/CSS/JS 原型，Firefox 68 可用，待办存 localStorage，支持本地指令 | [mocha-dashboard/](mocha-dashboard/README.md) |
 
+## 下载：系统包与内核
+
+Release **[mocha-clean-v1](https://github.com/zxh0525/mocha-optimization/releases/tag/mocha-clean-v1)** 提供可下载、可刷写的成品：
+
+| 资产 | 用途 |
+|---|---|
+| `e-2.3-r-20261004-UNOFFICIAL-mocha-CLEAN-final.zip` | TWRP 卡刷：最终 `system.img`（精简 + 修复注入）+ LP0 修复 `boot` |
+| `mocha-system-final.img.xz` | 解压后用 fastboot 刷 `APP`（system） |
+| `boot-LP0-fix.img` | fastboot 刷 `LNX`（boot），含 LP0 修复内核 |
+| `zImage` / `tegra124-mocha.dtb` / `System.map` / `kernel-config.txt` | 内核产物（源码 + 补丁 + 命令见 FLASHING.md） |
+| `SHA256SUMS.txt` | 全部资产校验和 |
+
+适用：**mocha 16GB、已解锁 Bootloader、已完成 16GB 重分区（APP 3 GiB）**。原厂 1.25 GiB system 分区放不下本包的 2.79 GiB 镜像。刷机前必读 **[FLASHING.md](FLASHING.md)**：前置条件、TWRP/fastboot 两种刷法、校验、包内容与未包含项、回滚。
+
+TWRP 镜像请从官方页面下载：<https://twrp.me/xiaomi/xiaomimipad.html>（TWRP 不允许镜像其下载文件，本仓库只放链接）。
+
 ## 仓库结构
 
 ```
 mocha-optimization/
+├── FLASHING.md             # 刷机指南：系统包、内核、TWRP、校验与回滚
 ├── docs/                   # 18 份调查与实测记录（先看 01 / 02）
 ├── scripts/                # ADB 诊断、备份、优化、回滚、基准测试、memguard
 ├── system/
@@ -83,6 +100,7 @@ bash system/adaptive-floor/apply.sh rollback  # 还原
 - Launcher 0.15 重启后自动生效：Ncrust 播放/暂停两次均读到最低频率 `204 → 312 → 204 → 312 → 204 MHz`，最高频率未动。
 - 312 MHz 对照：实时听音 204 MHz 20 s 16 次 XRUN；312 MHz 120 s 0 次。
 - 十轮性能候选未证明收益，最终六项参数已恢复原值并逐项回读。
+- 发布用 `CLEAN-final.zip` 由最终 `system.img`（SHA-256 `3311ecba…`）与重新编译的 LP0 修复 boot（SHA-256 `bd531634…`）重新打包，离线校验（brotli 解压后哈希、transfer list 覆盖 732672 块、boot 哈希、zip 完整性）通过；**未在当前无 ADB 连接的状态下重新真机刷写验收**。12-04 刷入的同源内核已通过写保护与 LP0 验证。
 
 **已知问题与未验收项**：
 
