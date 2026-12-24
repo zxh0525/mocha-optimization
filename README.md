@@ -34,6 +34,8 @@ Release **[mocha-clean-v1](https://github.com/zxh0525/mocha-optimization/release
 
 适用：**mocha 16GB、已解锁 Bootloader、已完成 16GB 重分区（APP 3 GiB）**。原厂 1.25 GiB system 分区放不下本包的 2.79 GiB 镜像。刷机前必读 **[FLASHING.md](FLASHING.md)**：前置条件、TWRP/fastboot 两种刷法、校验、包内容与未包含项、回滚。
 
+**第一次刷机 / 不会分区**：用一键重分区脚本（会清空 p26–p29 数据）——Linux：`system/upgrade/repartition-16gb.sh`；Windows：双击 `system/upgrade/windows/repartition-16gb.bat`；说明与前置条件见 [system/upgrade/README.md](system/upgrade/README.md)。也可直接下载 Release [repartition-tools-v1](https://github.com/zxh0525/mocha-optimization/releases/tag/repartition-tools-v1) 的 `mocha-repartition-tools-v1.zip`。
+
 TWRP 镜像请从官方页面下载：<https://twrp.me/xiaomi/xiaomimipad.html>（TWRP 不允许镜像其下载文件，本仓库只放链接）。
 
 ## 仓库结构

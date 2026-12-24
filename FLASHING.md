@@ -23,8 +23,9 @@ Release：[mocha-clean-v1](https://github.com/zxh0525/mocha-optimization/release
 ## 二、前置条件
 
 1. 设备为 **16GB 版 mocha**，Bootloader 已解锁（`fastboot oem device-info` 查看；解锁会清空数据）。
-2. **APP（system）分区必须已扩到 3 GiB**：本包 `system.img` 为 2.79 GiB，原厂约 1.25 GiB 的 system 分区放不下。重分区方法、脚本与风险见 [docs/04](docs/04-android11-upgrade.md) 与 `system/upgrade/repartition-16gb-reviewed.sh`（会清空 p26–p29 数据）。没做过 16GB 重分区的机器请先重分区。
-   - 注意：仓库里的 `repartition-16gb-reviewed.sh` 把 TWRP 版本校验写死为 `3.4.x` 前缀，而本机后来备份的 recovery 为 TWRP 3.6.0；使用该脚本前请先按你的 TWRP 版本核对/调整 `EXPECT_TWRP_PREFIX`，或改用其他已验证的重分区流程。
+2. **APP（system）分区必须已扩到 3 GiB**：本包 `system.img` 为 2.79 GiB，原厂约 1.25 GiB 的 system 分区放不下。没做过 16GB 重分区的机器请先重分区（会清空 p26–p29，即系统与全部数据）：
+   - **一键脚本（推荐）**：Linux `system/upgrade/repartition-16gb.sh`；Windows 双击 `system/upgrade/windows/repartition-16gb.bat`。脚本会自动 `fastboot boot` TWRP、只读检查 + `sgdisk --pretend` 试运行、备份 GPT、输入 `REPARTITION` 确认、写表回读校验、重启 TWRP、校验节点并格式化。用法与前置条件见 [`system/upgrade/README.md`](system/upgrade/README.md)。Release 里也打包了 [`mocha-repartition-tools-v1.zip`](https://github.com/zxh0525/mocha-optimization/releases/tag/repartition-tools-v1)。
+   - 也可用说明文档 [docs/04](docs/04-android11-upgrade.md) 与老的 `system/upgrade/repartition-16gb-reviewed.sh`（该老脚本把 TWRP 版本校验写死为 `3.4.x` 前缀且需手动先进 TWRP；新一键脚本接受任何带 `sgdisk/mke2fs/e2fsck/blkid` 的 TWRP，3.4 与 3.6 均验证过工具存在）。
 3. 电脑装好 adb / fastboot；准备 TWRP 镜像（用于卡刷/重分区）。
 
 ## 三、方式 A：TWRP 卡刷（推荐）
@@ -36,26 +37,27 @@ Release：[mocha-clean-v1](https://github.com/zxh0525/mocha-optimization/release
    fastboot boot twrp-<版本>-mocha.img
    ```
 
-2. 把 zip 推到设备并校验：
+2. 在 TWRP 里确认 **Mount → Data** 已勾选（如刚做完重分区，data 已被格式化，需要能挂载），把 zip 推到 `/data/` 并校验：
 
    ```bash
-   adb push e-2.3-r-20261004-UNOFFICIAL-mocha-CLEAN-final.zip /tmp/
-   adb shell sha256sum /tmp/e-2.3-r-20261004-UNOFFICIAL-mocha-CLEAN-final.zip
+   adb push e-2.3-r-20261004-UNOFFICIAL-mocha-CLEAN-final.zip /data/
+   adb shell sha256sum /data/e-2.3-r-20261004-UNOFFICIAL-mocha-CLEAN-final.zip
    ```
 
-   或在 TWRP 中进入 **Advanced → ADB Sideload** 后在电脑执行：
+3. 安装。**本机升级实测中 TWRP 3.4.0-0 的 adbd 不支持 `adb sideload`**（3.6.0 未实测，建议统一用下面的方式），请用设备内的 `twrp` 命令或 TWRP 界面 **Install** 选择 `/data/` 下的 zip：
 
    ```bash
-   adb sideload e-2.3-r-20261004-UNOFFICIAL-mocha-CLEAN-final.zip
+   adb shell twrp install /data/e-2.3-r-20261004-UNOFFICIAL-mocha-CLEAN-final.zip
+   # 或在 TWRP 界面 Install -> 选 /data/ 下的 zip
    ```
 
-   也可把 zip 放到内部存储/U 盘，用 **Install** 选择它。**本包未签名**，如 TWRP 提示签名校验，请先关闭 *Zip signature verification*。
+   **本包未签名**：如 TWRP 提示签名校验，请先关闭 *Zip signature verification*。安装日志应出现 `script succeeded: result was [1.000000]` 与 `Updater process ended with RC=0`（无 E1001）。
 
-3. 刷完重启。包内脚本只写两个分区：APP（system）与 LNX（boot），不改分区表与 data。
-   - 从 MIUI / LineageOS 14.1 / 其他 ROM 过来，或刚做完重分区：开机前需要格式化 data（重分区本身就清空了数据）。
+4. 刷完重启。包内脚本只写两个分区：APP（system）与 LNX（boot），不改分区表与 data。
+   - 从 MIUI / LineageOS 14.1 / 其他 ROM 过来，或刚做完重分区：开机前需要格式化 data；重分区脚本已把 data 格式化为干净的 ext4，可直接刷包。若还是开不了机，在 TWRP 里执行 `adb shell twrp wipe data` 后再重启。
    - 从 `/e/OS-R 2.3` 同版本升级可保留 data；首次开机可能较久。
 
-4. 开机后核对（userdebug ROM，`adb root` 可用）：
+5. 开机后核对（userdebug ROM，`adb root` 可用）：
 
    ```bash
    adb root
